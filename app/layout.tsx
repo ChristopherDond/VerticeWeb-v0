@@ -19,30 +19,30 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://verticeportal.com"),
-  title: "Vértice — Onde o talento encontra a gestão",
+  title: "Vertice — Onde o talento encontra a gestão",
   description:
-    "Vértice conecta empreendedores informais que sabem fazer com parceiros estratégicos que sabem gerir — num ambiente acessível, seguro e que educa antes de conectar.",
-  applicationName: "Vértice",
+    "Vertice conecta empreendedores informais que sabem fazer com parceiros estratégicos que sabem gerir — num ambiente acessível, seguro e que educa antes de conectar.",
+  applicationName: "Vertice",
   keywords: [
-    "Vértice",
+    "Vertice",
     "empreendedorismo",
     "protocolo violeta",
-    "escrow",
+    "conexão verificada",
     "parceiros estratégicos",
     "empreendedoras informais",
   ],
   openGraph: {
-    title: "Vértice — Onde o talento encontra a gestão",
+    title: "Vertice — Onde o talento encontra a gestão",
     description:
       "Plataforma que conecta empreendedores informais com parceiros estratégicos. Capacitação, segurança e conexão num só lugar.",
     url: "https://verticeportal.com",
-    siteName: "Vértice",
+    siteName: "Vertice",
     images: [
       {
         url: "/logo-vertice.png",
         width: 1200,
         height: 630,
-        alt: "Vértice",
+        alt: "Vertice",
       },
     ],
     locale: "pt_BR",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vértice — Onde o talento encontra a gestão",
+    title: "Vertice — Onde o talento encontra a gestão",
     description:
       "Plataforma que conecta empreendedores informais com parceiros estratégicos. Capacitação, segurança e conexão num só lugar.",
     images: ["/logo-vertice.png"],
