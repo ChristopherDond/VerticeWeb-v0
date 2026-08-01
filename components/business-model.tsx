@@ -2,7 +2,7 @@ import { Reveal } from "./reveal"
 import { TiltCard } from "./tilt-card"
 
 const REVENUE = [
-  { label: "Escrow — custódia de pagamentos", tag: "Por transação" },
+  { label: "Custódia de pagamentos (Match Verificado)", tag: "Por transação" },
   { label: "Acesso B2B corporativo", tag: "Recorrente" },
   { label: "Cursos premium — Trilha de Blindagem", tag: "Por venda" },
   { label: "Parcerias institucionais", tag: "Projetos" },
@@ -46,12 +46,12 @@ export function BusinessModel() {
           <Reveal delay={0.19}>
             <TiltCard maxTilt={4}>
               <div className="mbox">
-                <div className="mbox-title">Vértice vs. plataformas tradicionais</div>
+                <div className="mbox-title">Vertice vs. plataformas tradicionais</div>
                 <table className="dtable">
                   <thead>
                     <tr>
                       <th>Diferencial</th>
-                      <th>Vértice</th>
+                      <th>Vertice</th>
                       <th>Mercado</th>
                     </tr>
                   </thead>

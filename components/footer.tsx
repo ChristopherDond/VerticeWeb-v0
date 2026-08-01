@@ -14,12 +14,12 @@ export function Footer() {
       <div className="footer-brand">
         <Image
           src="/logo-vertice.png"
-          alt="Vértice"
+          alt="Vertice"
           width={500}
           height={500}
           className="footer-logo-img"
         />
-        <span className="footer-name">Vértice</span>
+        <span className="footer-name">Vertice</span>
       </div>
 
       <ul className="footer-links">

@@ -2,7 +2,7 @@ const KEYWORDS = [
   "Tradução",
   "Segurança",
   "Conexão",
-  "Escrow",
+  "Conexão Verificada",
   "Trilha de Blindagem",
   "Protocolo Violeta",
   "Parceiros Estratégicos",

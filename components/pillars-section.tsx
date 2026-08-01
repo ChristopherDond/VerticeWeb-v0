@@ -24,15 +24,15 @@ const PILLARS = [
       "Verificação progressiva por camadas",
       "Denúncia com resposta garantida em 24h",
       "Reputação visível apenas entre verificadas",
-      "Níveis: Verificada · Verificada+ · Embaixadora",
+      "Trilha Violeta gratuita",
     ],
   },
   {
     idx: "PILAR 03",
     icon: Link2,
     title: "Parceiros Estratégicos",
-    body: "O empreendedor declara a lacuna e o parceiro a competência. O foco é parceria, não tarefa avulsa.",
-    items: ["Participação nos resultados por prazo", "Troca de serviços formalizada", "Mentoria com certificação digital"],
+    body: "Os prestadores de serviço que a pessoa encontra na nossa plataforma. Parceria de verdade, com foco no crescimento mútuo.",
+    items: ["Troca de serviços formalizada", "Conexão com parceiros verificados", "Mentoria com certificação digital"],
   },
 ]
 

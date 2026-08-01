@@ -91,7 +91,7 @@ export function HeroSection() {
       <div ref={logoWrapRef} className="hero-logo-wrap">
         <Image
           src="/logo-vertice.png"
-          alt="Vértice"
+          alt="Vertice"
           width={500}
           height={500}
           className="hero-logo"
@@ -132,7 +132,7 @@ export function HeroSection() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.76, ease: EASE }}
       >
-        Vértice conecta quem <em>faz</em> com quem <em>sabe gerir</em> — com linguagem simples,
+        Vertice conecta quem <em>faz</em> com quem <em>sabe gerir</em> — com linguagem simples,
         segurança e apoio para crescer.
       </motion.p>
 
@@ -171,7 +171,7 @@ export function HeroSection() {
         animate={{ opacity: 0.4 }}
         transition={{ duration: 0.7, delay: 1.2, ease: EASE }}
       >
-        Fontes: IBGE · SEBRAE · levantamento Vértice
+        Fontes: IBGE · SEBRAE · levantamento Vertice
       </motion.p>
 
       <div className="scroll-hint" ref={hintRef}>

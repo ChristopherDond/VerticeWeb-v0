@@ -13,7 +13,8 @@ const NAV_LINKS = [
   { label: "Contato", target: "visao" },
 ]
 
-const MAILTO = "mailto:verticeportal@gmail.com?subject=Quero%20fazer%20parte%20do%20V%C3%A9rtice"
+const MAILTO =
+  "mailto:verticeportal@gmail.com?subject=Quero%20fazer%20parte%20do%20Vertice&body=Ol%C3%A1%2C%20Vertice!%20Quero%20fazer%20parte%20da%20plataforma."
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -68,16 +69,16 @@ export function Header() {
       className={`navbar ${scrolled ? "scrolled" : ""}`}
       aria-label="Navegação principal"
     >
-      <a href="#" className="nav-brand" onClick={scrollTop} aria-label="Vértice — início">
+      <a href="#" className="nav-brand" onClick={scrollTop} aria-label="Vertice — início">
         <Image
           src="/logo-vertice.png"
-          alt="Vértice"
+          alt="Vertice"
           width={500}
           height={500}
           className="nav-logo-img"
           priority
         />
-        <span className="nav-name">Vértice</span>
+        <span className="nav-name">Vertice</span>
       </a>
 
       <ul className={`nav-links ${isOpen ? "open" : ""}`}>

@@ -35,7 +35,7 @@ export function ManifestoSection() {
             </Reveal>
             <Reveal delay={0.17}>
               <div className="obj-manifesto">
-                <strong>O Vértice existe para ser a ponte.</strong>
+                <strong>O Vertice existe para ser a ponte.</strong>
                 Em vez de exigir linguagem corporativa, fazemos perguntas simples. Em vez de
                 crédito que vira pressão, aproximamos parceiros que investem tempo e
                 conhecimento. Em vez de cursos genéricos, entregamos trilhas focadas no que o

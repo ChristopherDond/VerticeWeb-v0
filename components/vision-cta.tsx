@@ -2,7 +2,8 @@ import { Instagram, Mail } from "lucide-react"
 import { Reveal } from "./reveal"
 import { Magnetic } from "./magnetic"
 
-const MAILTO = "mailto:verticeportal@gmail.com?subject=Quero%20fazer%20parte%20do%20V%C3%A9rtice"
+const MAILTO =
+  "mailto:verticeportal@gmail.com?subject=Quero%20fazer%20parte%20do%20Vertice&body=Ol%C3%A1%2C%20Vertice!%20Quero%20fazer%20parte%20da%20plataforma."
 
 export function VisionCta() {
   return (

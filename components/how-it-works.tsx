@@ -9,7 +9,7 @@ const STEPS = [
   {
     n: "02",
     title: "Trilha de Blindagem",
-    body: "Micro-cursos curtos antes do primeiro match. Compromisso de quem faz, segurança de quem investe.",
+    body: "Micro-cursos curtos, opcionais e gratuitos. Compromisso de quem faz, segurança de quem investe.",
   },
   {
     n: "03",
@@ -18,8 +18,8 @@ const STEPS = [
   },
   {
     n: "04",
-    title: "Parceria com escrow",
-    body: "Pagamento retido e liberado só após a entrega. Confiança com garantia real.",
+    title: "Conexão verificada",
+    body: "Conecte-se com pessoas confiáveis e verificadas. Confiança com garantia real.",
   },
 ]
 
