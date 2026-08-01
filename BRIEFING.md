@@ -1,8 +1,10 @@
 # VÉRTICE — Briefing de Melhoria do Site (v0 → Site Oficial)
 
 > **Objetivo:** Transformar o site Next.js do v0 (`C:\VerticeWeb-v0`) no site oficial do Vértice,
-> incorporando TODO o conteúdo real do site que já está no ar (`C:\VerticeWeb\index.html`),
-> mantendo o visual premium/animações do v0, SEM poluição visual, com identidade profissional.
+> incorporando TODO o conteúdo real do site que já está no ar — disponível LOCALMENTE em
+> `reference/original-index.html` (cópia integral de `C:\VerticeWeb\index.html`, com CSS + JS
+> incluídos). Consulte esse arquivo para extrair textos, stats, seções e estilos EXATOS.
+> Mantendo o visual premium/animações do v0, SEM poluição visual, com identidade profissional.
 
 ---
 

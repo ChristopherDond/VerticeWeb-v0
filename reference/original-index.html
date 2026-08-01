@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vértice — Onde o talento encontra a gestão</title>
+<meta name="description" content="Vértice conecta empreendedores informais que sabem fazer com parceiros estratégicos que sabem gerir — num ambiente acessível, seguro e que educa antes de conectar."/>
+<meta property="og:title" content="Vértice — Onde o talento encontra a gestão"/>
+<meta property="og:description" content="Plataforma que conecta empreendedores informais com parceiros estratégicos. Capacitação, segurança e conexão num só lugar."/>
+<meta property="og:image" content="Logo1.2-PNG.png"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="Logo1.2-PNG.png" type="image/png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+<!-- IMPORT MAP FOR LENIS & THREE.JS ES MODULES -->
+<script type="importmap">
+{
+  "imports": {
+    "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm",
+    "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg:#06050B;
+  --bg2:#0A0810;
+  --bg3:#12101A;
+  --bg4:#1A1722;
+  --purple:#8A46C6;
+  --magenta:#B94E92;
+  --pink:#D96D86;
+  --navy:#25408A;
+  --blue:#5A86E3;
+  --grad:linear-gradient(135deg,#8A46C6 0%,#B94E92 52%,#D96D86 100%);
+  --grad-r:linear-gradient(315deg,#8A46C6 0%,#B94E92 52%,#D96D86 100%);
+  --grad-blue:linear-gradient(135deg,#25408A 0%,#5A86E3 60%,#8A46C6 100%);
+  --text:#EEEAF2;
+  --text-dim:#827A92;
+  --text-mid:#B7AFBF;
+  --line:rgba(138,70,198,.14);
+  --line2:rgba(238,234,242,.06);
+  --line3:rgba(238,234,242,.04);
+  --glow-p:rgba(138,70,198,.16);
+  --glow-pk:rgba(217,109,134,.14);
+  --glow-b:rgba(90,134,227,.12);
+
+  /* UPGRADE TOKENS */
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm: 0 4px 16px -4px rgba(138,70,198,.25), 0 2px 6px -2px rgba(0,0,0,.4);
+  --shadow-md: 0 12px 32px -8px rgba(138,70,198,.3), 0 4px 12px -4px rgba(0,0,0,.4);
+  --shadow-lg: 0 20px 60px -20px rgba(138,70,198,.35), 0 8px 20px -8px rgba(0,0,0,.4);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto} /* Lenis handles smooth scrolling */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* FILM GRAIN OVERLAY */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:999;pointer-events:none;
+  opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+
+section,nav,footer{position:relative;z-index:1}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),var(--pink));border-radius:2px}
+
+/* ── ANCHOR CURTAIN TOP PROGRESS TRACE ── */
+#anchor-curtain{
+  position:fixed;top:0;left:0;width:0%;height:2px;
+  background:var(--grad);z-index:10001;pointer-events:none;
+  box-shadow:0 0 12px rgba(240,84,120,.8);
+  transition:width .4s var(--ease-standard);
+}
+
+/* ── SCROLL PROGRESS BAR ── */
+#scroll-progress{
+  position:fixed;top:0;left:0;z-index:200;
+  height:2px;width:0%;
+  background:var(--grad);
+  transition:width .08s linear;
+  box-shadow:0 0 10px rgba(185,78,146,.38);
+}
+
+/* ── DUAL-RING CUSTOM CURSOR (DESKTOP) ── */
+#cursor-dot, #cursor-ring {
+  position:fixed;top:0;left:0;pointer-events:none;z-index:10000;
+  border-radius:50%;transform:translate(-50%,-50%);
+  will-change:transform,left,top;
+  transition:opacity .3s var(--ease-standard), width .3s var(--ease-standard), height .3s var(--ease-standard), background .3s var(--ease-standard);
+}
+#cursor-dot {
+  width:.9rem;height:.9rem;
+  background:rgba(240,84,120,.68);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 0 10px rgba(185,78,146,.22);
+  backdrop-filter:none;
+}
+#cursor-ring {
+  display:none;
+}
+body.cursor-hover #cursor-dot {
+  transform:translate(-50%,-50%) scale(1.25);
+  background:rgba(240,84,120,.9);
+  border-color:rgba(255,255,255,.48);
+  box-shadow:0 0 14px rgba(185,78,146,.3);
+}
+
+/* ── CURSOR GLOW ── */
+#cursor-glow{
+  display:none;
+  position:fixed;z-index:0;pointer-events:none;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:left .18s ease,top .18s ease,opacity .4s;
+  opacity:0;
+  width:460px;height:460px;
+  background:radial-gradient(circle,
+    rgba(138,70,198,.05)  0%,
+    rgba(185,78,146,.032) 28%,
+    rgba(217,109,134,.016)  52%,
+    transparent 70%
+  );
+}
+
+/* ── MAGNETIC BTN ── */
+.btn-grad,.btn-ghost,.nav-cta,.step-dot,.pq-ico,.pilar-ico{will-change:transform}
+
+/* ── TILT & GLASS CARDS ── */
+.pilar,.pq-card,.mbox,.barrier,.obj-pill,.violeta-card,.hero-stats{
+  transform-style:preserve-3d;
+  box-shadow:var(--shadow-md);
+  transition:border-color .35s var(--ease-standard),transform .35s var(--ease-standard),box-shadow .35s var(--ease-standard);
+  position:relative;
+}
+.pilar::before,.pq-card::before,.mbox::before,.violeta-card::before{
+  content:'';position:absolute;inset:-8px;z-index:-1;
+  border-radius:inherit;
+  backdrop-filter:blur(40px);
+  opacity:.5;pointer-events:none;
+}
+.pilar:hover,.pq-card:hover,.mbox:hover{
+  box-shadow:var(--shadow-lg);
+}
+
+/* ── FLOATING ORBS ── */
+@keyframes orb-drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%     {transform:translate(18px,-14px) scale(1.04)}
+  66%     {transform:translate(-12px,10px) scale(.97)}
+}
+.drift-orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+  animation:orb-drift linear infinite;
+}
+
+/* ── SHIMMER ON GRADIENT TEXT ── */
+@keyframes shimmer-slide{
+  0%  {background-position:200% center}
+  100%{background-position:-200% center}
+}
+.hero-title .accent{
+  background:linear-gradient(90deg,#8B30CC,#C83490,#F05478,#C83490,#8B30CC);
+  background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer-slide 5s linear infinite;
+}
+
+/* ── COUNTER ── */
+.hstat-num{transition:opacity .3s var(--ease-standard)}
+
+/* ── SOCIAL LINKS IN FOOTER ── */
+.footer-social{display:flex;gap:1rem;align-items:center}
+.footer-social a{
+  display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:8px;
+  border:1px solid var(--line2);
+  color:var(--text-dim);text-decoration:none;
+  font-size:.9rem;
+  transition:border-color .2s,color .2s,background .2s,box-shadow .2s;
+}
+.footer-social a:hover{
+  border-color:rgba(200,52,144,.4);color:var(--text);
+  background:rgba(200,52,144,.07);
+  box-shadow:0 0 18px rgba(200,52,144,.2);
+}
+.footer-contact{
+  display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;
+}
+.footer-contact-row{
+  display:flex;align-items:center;gap:.5rem;
+}
+
+.g-text{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.g-text-blue{
+  background:var(--grad-blue);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 4rem;
+  background:rgba(10,8,16,.75);
+  backdrop-filter:blur(28px) saturate(1.5);
+  border-bottom:1px solid var(--line3);
+  transition:padding .3s,background .3s;
+}
+nav.scrolled{padding:.75rem 4rem;background:rgba(10,8,16,.92)}
+
+.nav-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;z-index:101}
+.nav-logo-img{height:34px;width:auto;filter:drop-shadow(0 0 8px rgba(185,78,146,.24))}
+.nav-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;color:var(--text);letter-spacing:.06em;
+}
+
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-dim);text-decoration:none;font-weight:400;
+  position:relative;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{
+  content:'';
+  position:absolute;bottom:-.35rem;left:0;right:0;
+  height:1px;
+  background:var(--grad);
+}
+
+.nav-right{display:flex;align-items:center;gap:1.2rem;z-index:101}
+
+.nav-cta{
+  font-size:.76rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--grad);color:#fff;
+  padding:.5rem 1.5rem;border-radius:100px;text-decoration:none;
+  transition:box-shadow .25s,transform .15s,opacity .2s;
+  box-shadow:0 0 0 0 var(--glow-pk);
+}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 24px var(--glow-pk)}
+
+/* ── HAMBURGER ── */
+.nav-hamburger{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  background:none;border:none;cursor:pointer;
+  padding:.4rem;z-index:101;
+}
+.nav-hamburger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--text-dim);border-radius:1px;
+  transition:transform .35s var(--ease-standard),opacity .2s,background .2s;
+}
+.nav-hamburger:hover span{background:var(--text)}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);background:var(--text)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);background:var(--text)}
+
+/* 3D MESH HERO CANVAS */
+#hero-canvas{
+  position:absolute;
+  top:0;left:0;
+  z-index:-10;
+  width:100%;height:100%;
+  pointer-events:none;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:8rem 2rem 6rem;
+  position:relative;overflow:hidden;
+}
+
+.hero-logo-wrap{
+  position:relative;margin-bottom:2.5rem;
+  opacity:0;animation:fade-up .9s .2s forwards;
+}
+.hero-logo{
+  width:110px;height:auto;
+  filter:drop-shadow(0 0 18px rgba(185,78,146,.34))
+         drop-shadow(0 0 40px rgba(138,70,198,.18));
+  animation:logo-breathe 4s ease-in-out infinite;
+}
+@keyframes logo-breathe{
+  0%,100%{filter:drop-shadow(0 0 18px rgba(185,78,146,.34)) drop-shadow(0 0 40px rgba(138,70,198,.18))}
+  50%     {filter:drop-shadow(0 0 26px rgba(185,78,146,.5))  drop-shadow(0 0 56px rgba(138,70,198,.3))}
+}
+
+.hero-chip{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dim);
+  border:1px solid var(--line2);padding:.38rem 1rem;border-radius:100px;
+  margin-bottom:1.8rem;
+  opacity:0;animation:fade-up .8s .38s forwards;
+}
+.hero-chip::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--grad);display:block;
+}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,7.5vw,6.8rem);
+  font-weight:300;line-height:1.05;letter-spacing:-.01em;
+  max-width:18ch;
+  opacity:0;animation:fade-up .95s .5s forwards;
+}
+.hero-title strong{font-weight:700;display:block}
+.hero-title .accent{
+  font-style:italic;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  margin-top:1.8rem;font-size:1.05rem;line-height:1.85;
+  color:var(--text-mid);max-width:52ch;
+  opacity:0;animation:fade-up .9s .66s forwards;
+}
+
+.hero-actions{
+  margin-top:2.8rem;
+  display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fade-up .85s .8s forwards;
+}
+.btn-grad{
+  background:var(--grad);color:#fff;
+  padding:.88rem 2.4rem;border-radius:100px;
+  text-decoration:none;font-size:.9rem;font-weight:500;
+  transition:box-shadow .25s,transform .15s,opacity .2s;
+}
+.btn-grad:hover{opacity:.92;transform:translateY(-2px);box-shadow:0 12px 32px var(--glow-pk)}
+.btn-ghost{
+  color:var(--text-mid);font-size:.9rem;text-decoration:none;
+  padding:.88rem 2rem;border:1px solid var(--line2);border-radius:100px;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:rgba(138,70,198,.35);color:var(--text)}
+
+/* STAT BAR */
+.hero-stats{
+  margin-top:5rem;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  max-width:800px;width:100%;
+  border:1px solid var(--line2);border-radius:18px;overflow:hidden;
+  opacity:0;animation:fade-up .85s .96s forwards;
+  background:rgba(18,16,26,.72);backdrop-filter:blur(10px);
+}
+.hstat{
+  padding:1.8rem 1.6rem;text-align:center;
+  border-right:1px solid var(--line2);
+}
+.hstat:last-child{border-right:none}
+.hstat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem;font-weight:700;line-height:1;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hstat-label{
+  font-size:.74rem;color:var(--text-dim);margin-top:.35rem;line-height:1.4;
+}
+
+.stats-source{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:var(--text-dim);letter-spacing:.1em;
+  opacity:0;animation:fade-up .7s 1.12s forwards;
+  margin-top:.9rem;opacity:.4;
+}
+
+/* SCROLL HINT */
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fade-up .6s 1.3s forwards;
+  transition:opacity .5s;
+}
+.scroll-hint.hidden{opacity:0!important;pointer-events:none}
+.scroll-hint span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim)}
+.scroll-arrow{
+  width:20px;height:30px;border:1px solid rgba(237,232,248,.15);border-radius:10px;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:5px;
+}
+.scroll-arrow::before{
+  content:'';width:3px;height:7px;background:var(--grad);border-radius:2px;
+  animation:scroll-bounce 2s ease-in-out infinite;
+}
+@keyframes scroll-bounce{
+  0%,100%{transform:translateY(0);opacity:1}
+  60%    {transform:translateY(8px);opacity:.4}
+}
+
+/* DIVIDER */
+.div-line{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--purple) 25%,var(--pink) 75%,transparent);
+  opacity:.12;
+}
+
+/* ── MARQUEE STRIP ── */
+.marquee-strip{
+  overflow:hidden;
+  border-top:1px solid var(--line3);
+  border-bottom:1px solid var(--line3);
+  background:rgba(10,8,16,.55);
+  padding:.75rem 0;
+  position:relative;z-index:1;
+}
+.marquee-strip::before,
+.marquee-strip::after{
+  content:'';
+  position:absolute;top:0;bottom:0;
+  width:100px;z-index:2;pointer-events:none;
+}
+.marquee-strip::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee-strip::after {right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+
+@keyframes marquee-scroll{
+  0%  {transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.marquee-track{
+  display:inline-flex;gap:2.2rem;align-items:center;
+  white-space:nowrap;
+  animation:marquee-scroll 28s linear infinite;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.marquee-dot{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-size:.45rem;
+}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* SECTION */
+.section{padding:8rem 4rem;position:relative}
+.section-inner{max-width:1200px;margin:0 auto}
+
+.chip{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:1.4rem;
+}
+.chip::before{content:'';width:18px;height:1px;background:var(--grad)}
+
+.stitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:600;line-height:1.12;letter-spacing:-.01em;
+}
+
+/* ── PROBLEMA / CONFIANÇA ── */
+.problema{
+  background:rgba(10,8,16,.72);
+  backdrop-filter:blur(2px) saturate(1.02);
+  border-top:1px solid var(--line3);
+  border-bottom:1px solid var(--line3)
+}
+
+.prob-layout{
+  display:grid;grid-template-columns:1fr 1.6fr;
+  gap:7rem;align-items:start;
+}
+.prob-quote{
+  margin-top:2.5rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-style:italic;font-weight:300;
+  color:var(--text-mid);line-height:1.8;
+  padding-left:1.6rem;
+  border-left:2px solid;
+  border-image:var(--grad) 1;
+  transition:filter .6s var(--ease-standard), opacity .6s var(--ease-standard);
+}
+.prob-quote.dof-blur{
+  filter:blur(2px);opacity:.65;
+}
+.prob-quote.dof-focus{
+  filter:blur(0px);opacity:1;
+}
+
+.barriers{margin-top:0;display:flex;flex-direction:column;gap:.75rem}
+.barrier{
+  display:grid;grid-template-columns:2.8rem 1fr;
+  gap:1rem;align-items:start;
+  padding:1.6rem 1.8rem;
+  background:var(--bg3);
+  border:1px solid var(--line3);border-radius:10px;
+  transition:border-color .3s,transform .4s;cursor:default;
+}
+.barrier:hover{border-color:var(--line);transform:translateX(5px)}
+.barrier-n{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;color:var(--text-dim);letter-spacing:.1em;padding-top:.2rem;
+}
+.barrier-title{font-size:.95rem;font-weight:500;color:var(--text);margin-bottom:.3rem}
+.barrier-body{font-size:.85rem;color:var(--text-dim);line-height:1.7}
+
+/* ── OBJETIVO ── */
+.objetivo{background:rgba(10,8,16,.56);backdrop-filter:blur(2px) saturate(1.02);overflow:hidden}
+
+.obj-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 50% 60% at 10% 50%,rgba(37,64,138,.08),transparent),
+    radial-gradient(ellipse 40% 50% at 90% 40%,rgba(138,70,198,.07),transparent);
+  will-change:transform;
+}
+
+.obj-inner{position:relative;z-index:1}
+
+.obj-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:7rem;align-items:center;
+}
+
+.obj-manifesto{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,2.8vw,2.4rem);
+  font-weight:300;line-height:1.55;
+  color:var(--text-mid);
+}
+.obj-manifesto strong{
+  font-weight:600;color:var(--text);display:block;
+}
+
+.obj-pillars-mini{display:flex;flex-direction:column;gap:1.2rem;margin-top:3rem}
+
+.obj-pill{
+  display:flex;align-items:flex-start;gap:1.2rem;
+  padding:1.4rem 1.6rem;
+  background:rgba(18,16,26,.72);
+  border:1px solid var(--line3);border-radius:10px;
+  transition:border-color .3s,background .3s;
+}
+.obj-pill:hover{border-color:var(--line);background:rgba(24,14,56,.8)}
+
+.obj-pill-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-size:0;flex-shrink:0;
+}
+.obj-pill-title{font-size:.9rem;font-weight:500;color:var(--text);margin-bottom:.25rem}
+.obj-pill-body{font-size:.82rem;color:var(--text-dim);line-height:1.6}
+
+/* ── COMO FUNCIONA (REVEAL 3D) ── */
+.como{background:rgba(10,8,16,.66);backdrop-filter:blur(2px) saturate(1.02);border-top:1px solid var(--line3)}
+
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:4.5rem;position:relative;
+  perspective:1000px;
+}
+.steps::before{
+  content:'';
+  position:absolute;top:27px;left:6%;right:6%;height:1px;
+  background:var(--grad);opacity:.2;z-index:0;
+}
+.step{
+  padding:0 1.5rem 2rem;text-align:center;position:relative;z-index:1;
+  transform-style:preserve-3d;
+  transition:opacity .75s var(--ease-standard), transform .75s var(--ease-standard), filter .65s var(--ease-standard);
+}
+.step:nth-child(odd).r {
+  transform:translateY(24px) rotateY(-8deg);
+}
+.step:nth-child(even).r {
+  transform:translateY(24px) rotateY(8deg);
+}
+.step.r.in {
+  transform:translateY(0) rotateY(0deg);
+}
+
+.step-dot{
+  width:54px;height:54px;border-radius:50%;
+  margin:0 auto 1.8rem;
+  background:var(--bg3);border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-dim);
+  position:relative;z-index:1;
+  transition:background .3s,box-shadow .3s,color .3s,border-color .3s,
+             transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.step:hover .step-dot{
+  background:var(--grad);color:#fff;
+  border-color:transparent;
+  box-shadow:0 0 32px var(--glow-pk);
+  transform:scale(1.12);
+}
+.step-title{font-size:.93rem;font-weight:500;margin-bottom:.5rem;color:var(--text)}
+.step-body{font-size:.82rem;color:var(--text-dim);line-height:1.7}
+
+/* ── PILARES ── */
+.pilares{background:rgba(10,8,16,.54);backdrop-filter:blur(2px) saturate(1.02);border-top:1px solid var(--line3)}
+
+.pilares-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:4rem;
+}
+.pilar{
+  padding:2.8rem 2.4rem;
+  background:var(--bg3);
+  border:1px solid var(--line3);border-radius:14px;
+  position:relative;overflow:hidden;
+}
+.pilar:hover{border-color:var(--line);box-shadow:var(--shadow-lg)}
+.pilar::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--grad);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-standard);
+}
+.pilar:hover::after{transform:scaleX(1)}
+.pilar-glow{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  top:-80px;right:-70px;
+  background:radial-gradient(circle,var(--glow-p),transparent 65%);
+  pointer-events:none;opacity:0;transition:opacity .4s;
+}
+.pilar:hover .pilar-glow{opacity:1}
+.pilar-ico{
+  width:46px;height:46px;border-radius:10px;
+  background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0;margin-bottom:1.8rem;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .28s cubic-bezier(.34,1.56,.64,1);
+}
+.pilar:hover .pilar-ico{
+  transform:translateY(-4px) rotate(10deg) scale(1.1);
+  box-shadow:0 10px 24px rgba(185,78,146,.28);
+}
+.pilar-idx{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.64rem;letter-spacing:.2em;color:var(--text-dim);
+  display:block;margin-bottom:.7rem;
+}
+.pilar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:600;margin-bottom:1rem;line-height:1.2;
+}
+.pilar-body{font-size:.87rem;color:var(--text-dim);line-height:1.75}
+.pilar-list{margin-top:1.5rem;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.pilar-list li{
+  font-size:.81rem;color:var(--text-dim);
+  display:flex;gap:.7rem;align-items:flex-start;line-height:1.5;
+}
+.pilar-list li::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--grad);flex-shrink:0;margin-top:.48rem;display:block;
+}
+
+/* ── PROTOCOLO VIOLETA ── */
+.violeta{background:rgba(10,8,16,.64);backdrop-filter:blur(2px) saturate(1.02);border-top:1px solid var(--line3)}
+
+.violeta-card{
+  background:linear-gradient(135deg,rgba(138,70,198,.06),rgba(185,78,146,.05),rgba(217,109,134,.04));
+  border:1px solid rgba(138,70,198,.18);border-radius:20px;
+  padding:4.5rem 4rem;position:relative;overflow:hidden;
+}
+.violeta-orb1{
+  position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(185,78,146,.08),transparent 60%);
+  right:-150px;top:50%;transform:translateY(-50%);pointer-events:none;
+  will-change:transform;
+}
+.violeta-orb2{
+  position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(138,70,198,.06),transparent 60%);
+  left:-80px;bottom:-100px;pointer-events:none;
+  will-change:transform;
+}
+
+.violeta-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center}
+
+.v-tag{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:#E060B8;margin-bottom:1.4rem;
+}
+.v-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:linear-gradient(#C83490,#F05478)}
+
+.violeta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3vw,2.7rem);font-weight:600;
+  line-height:1.2;margin-bottom:1.4rem;
+}
+.violeta-body{font-size:.95rem;color:var(--text-mid);line-height:1.85;margin-bottom:2rem}
+
+.v-insight{
+  padding:1.2rem 1.6rem;
+  border:1px solid rgba(185,78,146,.16);border-radius:8px;
+  background:rgba(185,78,146,.04);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;color:var(--text-mid);line-height:1.7;
+}
+.v-insight strong{
+  background:linear-gradient(110deg,#B94E92,#D96D86);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:600;
+}
+
+.v-phases{display:flex;flex-direction:column;gap:.75rem}
+.vp{
+  display:grid;grid-template-columns:2.6rem 1fr;
+  gap:1rem;padding:1.2rem 1.4rem;
+  background:rgba(18,16,26,.85);
+  border:1px solid var(--line3);border-radius:8px;
+  transition:border-color .3s;
+}
+.vp:hover{border-color:rgba(185,78,146,.22)}
+.vp-v{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;color:#E060B8;letter-spacing:.06em;padding-top:.15rem;
+}
+.vp-title{font-size:.87rem;font-weight:500;color:var(--text);margin-bottom:.2rem}
+.vp-body{font-size:.79rem;color:var(--text-dim);line-height:1.55}
+
+/* ── PARA QUEM ── */
+.paraquem{background:rgba(10,8,16,.55);backdrop-filter:blur(2px) saturate(1.02);border-top:1px solid var(--line3)}
+
+.pq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.pq-card{
+  padding:2.5rem 2.2rem;
+  background:var(--bg3);
+  border:1px solid var(--line3);border-radius:14px;
+}
+.pq-card:hover{border-color:var(--line)}
+.pq-ico{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0;margin-bottom:1.5rem;
+  background:var(--bg4);border:1px solid var(--line2);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .28s cubic-bezier(.34,1.56,.64,1);
+}
+.pq-card:hover .pq-ico{
+  transform:translateY(-4px) rotate(-8deg) scale(1.1);
+  box-shadow:0 10px 24px rgba(138,70,198,.28);
+}
+.pq-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:600;margin-bottom:.6rem;
+}
+.pq-body{font-size:.86rem;color:var(--text-dim);line-height:1.72}
+.pq-pill{
+  display:inline-block;margin-top:1.2rem;
+  padding:.26rem .85rem;border-radius:100px;
+  border:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── MODELO ── */
+.modelo{background:rgba(10,8,16,.64);backdrop-filter:blur(2px) saturate(1.02);border-top:1px solid var(--line3)}
+
+.modelo-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:4rem}
+.mbox{
+  padding:2.4rem;background:var(--bg3);
+  border:1px solid var(--line3);border-radius:14px;
+}
+.mbox:hover{border-color:var(--line)}
+.mbox-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:1.5rem;
+  padding-bottom:1rem;border-bottom:1px solid var(--line3);
+}
+.frow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.85rem 1rem;border-radius:6px;margin-bottom:.45rem;
+  background:var(--bg4);transition:background .2s;
+}
+.frow:hover{background:rgba(24,14,56,.9)}
+.frow-label{font-size:.86rem;color:var(--text-mid)}
+.frow-tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text-dim);letter-spacing:.06em}
+.mbox-note{
+  margin-top:1.4rem;padding:1.2rem 1.4rem;
+  border-radius:8px;
+  background:linear-gradient(135deg,rgba(90,134,227,.06),rgba(138,70,198,.05));
+  border:1px solid rgba(90,134,227,.14);
+  font-size:.83rem;color:var(--text-dim);line-height:1.7;
+}
+
+.dtable{width:100%;border-collapse:collapse}
+.dtable th{
+  text-align:left;padding:.7rem 1rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.64rem;letter-spacing:.14em;font-weight:400;
+  color:var(--text-dim);border-bottom:1px solid var(--line3);
+}
+.dtable td{
+  padding:.82rem 1rem;font-size:.83rem;color:var(--text-dim);
+  border-bottom:1px solid var(--line3);vertical-align:top;
+}
+.dtable tr:last-child td{border-bottom:none}
+.dtable .yes{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:500;
+}
+.dtable .no{color:rgba(122,110,154,.3)}
+
+/* ── IMPACTO ── */
+.impacto{background:rgba(10,8,16,.56);backdrop-filter:blur(2px) saturate(1.02);border-top:1px solid var(--line3)}
+
+.ods-row{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;margin-top:3.5rem;
+  border:1px solid var(--line3);border-radius:12px;overflow:hidden;
+}
+.ods-c{
+  padding:2rem 1.2rem;text-align:center;
+  background:var(--bg3);transition:background .3s;
+}
+.ods-c:hover{background:var(--bg4)}
+.ods-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:700;line-height:1;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.4rem;
+}
+.ods-l{font-size:.71rem;color:var(--text-dim);line-height:1.4}
+.ods-d{font-size:.66rem;color:var(--text-dim);opacity:.45;margin-top:.5rem;line-height:1.4}
+
+/* ── VISÃO / CTA ── */
+.visao{
+  background:rgba(10,8,16,.62);
+  backdrop-filter:blur(3px) saturate(1.02);
+  text-align:center;padding:10rem 4rem;overflow:hidden;
+}
+.visao-glow{
+  position:absolute;width:800px;height:800px;border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(138,70,198,.05) 0%,rgba(185,78,146,.035) 40%,transparent 70%);
+  pointer-events:none;will-change:transform;
+  animation:orb-drift 12s ease-in-out infinite;
+}
+.visao-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,5.5vw,5rem);
+  font-weight:300;line-height:1.15;
+  max-width:22ch;margin:0 auto;
+}
+.visao-title em{
+  font-style:italic;font-weight:700;display:block;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.visao-body{
+  margin:2.5rem auto 0;font-size:1.05rem;
+  color:var(--text-dim);max-width:54ch;line-height:1.9;
+}
+.visao-actions{margin-top:3.5rem;display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{
+  background:rgba(10,8,16,.78);
+  backdrop-filter:blur(6px) saturate(1.02);
+  padding:2.5rem 4rem;
+  border-top:1px solid var(--line3);
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;gap:2rem;
+}
+.footer-brand{display:flex;align-items:center;gap:.6rem}
+.footer-logo-img{height:26px;filter:drop-shadow(0 0 6px rgba(185,78,146,.26))}
+.footer-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:600;color:var(--text);
+}
+.footer-links{display:flex;gap:2rem;list-style:none}
+.footer-links a{
+  font-size:.73rem;color:var(--text-dim);
+  text-decoration:none;letter-spacing:.08em;transition:color .2s;
+}
+.footer-links a:hover{color:var(--text)}
+.footer-copy{
+  font-size:.7rem;color:var(--text-dim);
+  font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-align:right;
+}
+
+/* REVEAL — single merged definition */
+@keyframes fade-up{
+  from{opacity:0;transform:translateY(28px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+.r{
+  opacity:0;
+  transform:translateY(24px);
+  filter:blur(5px);
+  transition:
+    opacity .75s var(--ease-standard),
+    transform .75s var(--ease-standard),
+    filter .65s var(--ease-standard);
+}
+.r.in{opacity:1;transform:none;filter:blur(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.17s}
+.d3{transition-delay:.26s}.d4{transition-delay:.35s}
+
+/* ── CARD TILT SHINE ── */
+.tilt-card{position:relative;overflow:hidden}
+.tilt-card .tilt-shine{
+  position:absolute;inset:0;
+  border-radius:inherit;
+  pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.065),transparent 60%);
+  opacity:0;transition:opacity .3s;
+  will-change:background;
+}
+
+/* ── SPOTLIGHT ── */
+#cursor-spotlight{
+  display:none;
+  position:fixed;z-index:0;pointer-events:none;
+  width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.035) 0%,
+    rgba(255,255,255,.012) 35%,
+    transparent 65%
+  );
+  transform:translate(-50%,-50%);
+  opacity:0;
+  filter:blur(18px);
+  transition:opacity .45s;
+  will-change:left,top;
+}
+
+/* REDUCED MOTION */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    transition-delay:0ms!important;
+  }
+  #cursor-dot,#cursor-ring{display:none!important}
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:.9rem 1.5rem}
+  .nav-hamburger{display:flex}
+  .nav-cta{display:none}
+  .nav-links{
+    position:fixed;
+    inset:0;z-index:99;
+    background:rgba(10,8,16,.97);
+    backdrop-filter:blur(24px) saturate(1.15);
+    flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:2.2rem;
+    pointer-events:none;
+    opacity:0;
+    transform:translateY(-6px);
+    transition:opacity .35s var(--ease-standard),transform .35s var(--ease-standard);
+    display:flex!important;
+  }
+  .nav-links.open{pointer-events:auto;opacity:1;transform:translateY(0)}
+  .nav-links a{font-size:1rem;letter-spacing:.2em}
+  .nav-links a.active::after{display:none}
+  #cursor-spotlight{display:none}
+  #cursor-dot,#cursor-ring{display:none!important}
+  .section{padding:5rem 1.5rem}
+  .hero{padding:7rem 1.5rem 4.5rem}
+  .hero-title{font-size:clamp(2.8rem,11vw,4.8rem)}
+  .hero-sub{font-size:.98rem;line-height:1.8}
+  .hero-stats{margin-top:3.5rem}
+  .prob-layout{grid-template-columns:1fr;gap:2.5rem}
+  .obj-layout{grid-template-columns:1fr;gap:2.5rem}
+  .pilares-grid{grid-template-columns:1fr}
+  .violeta-layout{grid-template-columns:1fr;gap:2.5rem}
+  .pq-grid{grid-template-columns:1fr}
+  .modelo-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;perspective:none}
+  .step:nth-child(odd).r,.step:nth-child(even).r{transform:translateY(24px)}
+  .step.r.in{transform:translateY(0)}
+  .steps::before{display:none}
+  .ods-row{grid-template-columns:repeat(3,1fr)}
+  .ods-d{display:none}
+  .hero-stats{grid-template-columns:1fr}
+  .hstat{border-right:none;border-bottom:1px solid var(--line2)}
+  .hstat:last-child{border-bottom:none}
+  footer{grid-template-columns:1fr;justify-items:center;text-align:center;padding:2rem 1.5rem}
+  .footer-links{justify-content:center}
+  .footer-contact{align-items:center}
+  .footer-copy{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="anchor-curtain"></div>
+<div id="scroll-progress"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="cursor-glow"></div>
+<div id="cursor-spotlight"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    <img src="Logo1.2-PNG.png" alt="Vértice" class="nav-logo-img"/>
+    <span class="nav-name">Vértice</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#violeta">Protocolo Violeta</a></li>
+    <li><a href="#modelo">Modelo</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#visao" class="nav-cta">Fazer parte</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <!-- 3D MESH THREE.JS CANVAS -->
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-logo-wrap">
+    <img src="Logo1.2-PNG.png" alt="Vértice" class="hero-logo"/>
+  </div>
+
+  <div class="hero-chip">Plataforma de conexão e capacitação</div>
+
+  <h1 class="hero-title">
+    O ponto onde o<br/>
+    talento encontra<br/>
+    <span class="accent">a gestão.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Vértice conecta quem <em>faz</em> com quem <em>sabe gerir</em> — com linguagem simples, segurança e apoio para crescer.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#pilares" class="btn-grad">Conhecer a plataforma</a>
+    <a href="#problema" class="btn-ghost">Ver o problema</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-num">72%</div>
+      <div class="hstat-label">dos MEIs não separam contas pessoais das do negócio</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">56%</div>
+      <div class="hstat-label">dos micro-negócios fecham antes de 5 anos</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num">−80%</div>
+      <div class="hstat-label">de renda perdida quando o medo limita o alcance</div>
+    </div>
+  </div>
+  <p class="stats-source">Fontes: IBGE · SEBRAE · levantamento Vértice</p>
+
+  <div class="scroll-hint" id="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Tradução</span><span class="marquee-dot">◆</span>
+    <span>Segurança</span><span class="marquee-dot">◆</span>
+    <span>Conexão</span><span class="marquee-dot">◆</span>
+    <span>Escrow</span><span class="marquee-dot">◆</span>
+    <span>Trilha de Blindagem</span><span class="marquee-dot">◆</span>
+    <span>Protocolo Violeta</span><span class="marquee-dot">◆</span>
+    <span>Parceiros Estratégicos</span><span class="marquee-dot">◆</span>
+    <span>Match Inteligente</span><span class="marquee-dot">◆</span>
+    <span>Tradução</span><span class="marquee-dot">◆</span>
+    <span>Segurança</span><span class="marquee-dot">◆</span>
+    <span>Conexão</span><span class="marquee-dot">◆</span>
+    <span>Escrow</span><span class="marquee-dot">◆</span>
+    <span>Trilha de Blindagem</span><span class="marquee-dot">◆</span>
+    <span>Protocolo Violeta</span><span class="marquee-dot">◆</span>
+    <span>Parceiros Estratégicos</span><span class="marquee-dot">◆</span>
+    <span>Match Inteligente</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- PROBLEMA -->
+<section class="section problema" id="problema">
+  <div class="section-inner">
+    <div class="prob-layout">
+      <div>
+        <div class="chip r">O problema</div>
+        <h2 class="stitle r d1">Três barreiras que travam negócios promissores</h2>
+        <blockquote class="prob-quote r d2 dof-blur">
+          "O talento existe em todo lugar. O problema é que nem sempre ele é compreendido."
+        </blockquote>
+      </div>
+      <div class="barriers">
+        <div class="barrier r d1 tilt-card"><span class="tilt-shine"></span>
+          <span class="barrier-n">01</span>
+          <div>
+            <div class="barrier-title">A gestão que nunca chegou</div>
+            <div class="barrier-body">Talento real, mas sem separação entre casa e negócio. Uma crise pequena derruba tudo que levou anos para construir.</div>
+          </div>
+        </div>
+        <div class="barrier r d2 tilt-card"><span class="tilt-shine"></span>
+          <span class="barrier-n">02</span>
+          <div>
+            <div class="barrier-title">O idioma corporativo como muralha</div>
+            <div class="barrier-body">Plataformas falam em jargão. O empreendedor não está fora por falta de capacidade, e sim por falta de tradução.</div>
+          </div>
+        </div>
+        <div class="barrier r d3 tilt-card"><span class="tilt-shine"></span>
+          <span class="barrier-n">03</span>
+          <div>
+            <div class="barrier-title">O teto de vidro do medo</div>
+            <div class="barrier-body">Quando o medo limita o alcance, a renda encolhe. O que poderia crescer vira teto antes da hora.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSSO OBJETIVO -->
+<section class="section objetivo" id="objetivo">
+  <div class="obj-bg"></div>
+  <div class="section-inner obj-inner">
+    <div class="obj-layout">
+      <div>
+        <div class="chip r">Nosso objetivo</div>
+        <h2 class="stitle r d1">Adaptamos o mercado ao empreendedor, não o contrário.</h2>
+        <div class="obj-manifesto r d2">
+          <strong>O Vértice existe para ser a ponte.</strong>
+          Em vez de exigir linguagem corporativa, fazemos perguntas simples. Em vez de crédito que vira pressão, aproximamos parceiros que investem tempo e conhecimento. Em vez de cursos genéricos, entregamos trilhas focadas no que o negócio precisa agora.
+        </div>
+      </div>
+      <div class="obj-pillars-mini r d2">
+        <div class="obj-pill tilt-card"><span class="tilt-shine"></span>
+          <div class="obj-pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><line x1="1.5" y1="20" x2="22.5" y2="20" stroke="white" stroke-width="1.8" stroke-linecap="round"/><line x1="5" y1="20" x2="5" y2="12.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><line x1="19" y1="20" x2="19" y2="12.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/><path d="M5 12.5 Q12 4 19 12.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="9" cy="14.5" r="1.8" fill="rgba(255,255,255,0.85)"/><circle cx="15" cy="14.5" r="1.8" fill="rgba(255,255,255,0.85)"/></svg></div>
+          <div>
+            <div class="obj-pill-title">Tradução</div>
+            <div class="obj-pill-body">Traduzimos talento operacional para o mercado e mercado para o empreendedor. Sem jargão.</div>
+          </div>
+        </div>
+        <div class="obj-pill tilt-card"><span class="tilt-shine"></span>
+          <div class="obj-pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 L20.5 6 V12 C20.5 16.5 17 20 12 21.5 C7 20 3.5 16.5 3.5 12 V6 Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><line x1="12" y1="15.5" x2="12" y2="8.5" stroke="white" stroke-width="1.7" stroke-linecap="round"/><path d="M9 11.5 L12 8.5 L15 11.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div>
+            <div class="obj-pill-title">Segurança como alavanca</div>
+            <div class="obj-pill-body">O Protocolo Violeta não é custo. É a base que permite expandir com confiança real.</div>
+          </div>
+        </div>
+        <div class="obj-pill tilt-card"><span class="tilt-shine"></span>
+          <div class="obj-pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 L20.5 7 V17 L12 22 L3.5 17 V7 Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 12.5 L11 15 L15.5 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <div class="obj-pill-title">Compromisso comprovado</div>
+            <div class="obj-pill-body">A Trilha de Blindagem mostra seriedade pelo comportamento e pelo aprendizado, não por score bancário.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- COMO FUNCIONA -->
+<section class="section como" id="como">
+  <div class="section-inner">
+    <div class="chip r">Como funciona</div>
+    <h2 class="stitle r d1">Do cadastro à parceria, sem burocracia</h2>
+    <div class="steps">
+      <div class="step r d1">
+        <div class="step-dot">01</div>
+        <div class="step-title">Cadastro humano</div>
+        <div class="step-body">Perguntas simples sobre o que você faz, onde está e o que precisa para crescer.</div>
+      </div>
+      <div class="step r d2">
+        <div class="step-dot">02</div>
+        <div class="step-title">Trilha de Blindagem</div>
+        <div class="step-body">Micro-cursos curtos antes do primeiro match. Compromisso de quem faz, segurança de quem investe.</div>
+      </div>
+      <div class="step r d3">
+        <div class="step-dot">03</div>
+        <div class="step-title">Match inteligente</div>
+        <div class="step-body">A lacuna cruza com a competência e as duas partes escolhem a forma da parceria.</div>
+      </div>
+      <div class="step r d4">
+        <div class="step-dot">04</div>
+        <div class="step-title">Parceria com escrow</div>
+        <div class="step-body">Pagamento retido e liberado só após a entrega. Confiança com garantia real.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="section pilares" id="pilares">
+  <div class="section-inner">
+    <div class="chip r">Os pilares</div>
+    <h2 class="stitle r d1">Três frentes, uma plataforma</h2>
+    <div class="pilares-grid">
+      <div class="pilar tilt-card r d1"><span class="tilt-shine"></span>
+        <div class="pilar-glow"></div>
+        <div class="pilar-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><circle cx="4" cy="8" r="2.2" fill="white"/><line x1="6.2" y1="8" x2="17" y2="8" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M14 5.5 L17.5 8 L14 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="20" cy="16" r="2.2" fill="white"/><line x1="17.8" y1="16" x2="7" y2="16" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M10 13.5 L6.5 16 L10 18.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <span class="pilar-idx">PILAR 01</span>
+        <h3 class="pilar-title">Prestar e Requisitar Serviço</h3>
+        <p class="pilar-body">Quem sabe fazer cadastra o que oferece; quem precisa busca e solicita. A reputação nasce das trocas reais.</p>
+        <ul class="pilar-list">
+          <li>Perfis com portfólio visual</li>
+          <li>Busca por categoria de serviço e região</li>
+          <li>Sistema de avaliação mútua com histórico</li>
+          <li>Suporte a comércios físicos e ateliês</li>
+        </ul>
+      </div>
+      <div class="pilar tilt-card r d2"><span class="tilt-shine"></span>
+        <div class="pilar-glow"></div>
+        <div class="pilar-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 L21 5.5 V12 C21 16.8 17.5 20.5 12 22 C6.5 20.5 3 16.8 3 12 V5.5 Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8.5 L15 12.5 L12 16.5 L9 12.5 Z" stroke="white" stroke-width="1.3" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/></svg></div>
+        <span class="pilar-idx">PILAR 02</span>
+        <h3 class="pilar-title">Protocolo Violeta</h3>
+        <p class="pilar-body">Segurança não é custo. É a base para mulheres se conectarem com confiança e expandirem.</p>
+        <ul class="pilar-list">
+          <li>Verificação progressiva por camadas</li>
+          <li>Denúncia com resposta garantida em 24h</li>
+          <li>Reputação visível apenas entre verificadas</li>
+          <li>Níveis: Verificada · Verificada+ · Embaixadora</li>
+        </ul>
+      </div>
+      <div class="pilar tilt-card r d3"><span class="tilt-shine"></span>
+        <div class="pilar-glow"></div>
+        <div class="pilar-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="8" height="6.5" rx="2" stroke="white" stroke-width="1.5"/><rect x="14.5" y="1.5" width="8" height="6.5" rx="2" stroke="white" stroke-width="1.5"/><line x1="5.5" y1="8" x2="12" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="18.5" y1="8" x2="12" y2="20" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="20" r="2.3" fill="white"/></svg></div>
+        <span class="pilar-idx">PILAR 03</span>
+        <h3 class="pilar-title">Parceiros Estratégicos</h3>
+        <p class="pilar-body">O empreendedor declara a lacuna e o parceiro a competência. O foco é parceria, não tarefa avulsa.</p>
+        <ul class="pilar-list">
+          <li>Participação nos resultados por prazo</li>
+          <li>Troca de serviços formalizada</li>
+          <li>Mentoria com certificação digital</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- PROTOCOLO VIOLETA -->
+<section class="section violeta" id="violeta">
+  <div class="section-inner">
+    <div class="violeta-card tilt-card"><span class="tilt-shine"></span>
+      <div class="violeta-orb1"></div>
+      <div class="violeta-orb2"></div>
+      <div class="violeta-layout">
+        <div>
+          <div class="v-tag r">Protocolo Violeta</div>
+          <h2 class="violeta-title r d1">Um gargalo econômico pouco visível, mas decisivo.</h2>
+          <p class="violeta-body r d2">Muitas mulheres limitam a clientela por medo de atender desconhecidos. O Protocolo Violeta cria um espaço verificado e transforma medo em confiança operacional.</p>
+          <div class="v-insight r d3">De <strong>10 clientes por medo</strong> para <strong>30 a 50 por confiança</strong>.</div>
+        </div>
+        <div class="v-phases r d2">
+          <div class="vp">
+            <span class="vp-v">v1</span>
+            <div>
+              <div class="vp-title">Fundação — MVP</div>
+              <div class="vp-body">Tag manual, filtro de gênero e reputação entre verificadas.</div>
+            </div>
+          </div>
+          <div class="vp">
+            <span class="vp-v">v2</span>
+            <div>
+              <div class="vp-title">Verificação ativa</div>
+              <div class="vp-body">E-mail + SMS, denúncia com escalonamento e resposta em 24h.</div>
+            </div>
+          </div>
+          <div class="vp">
+            <span class="vp-v">v3</span>
+            <div>
+              <div class="vp-title">Confiança total</div>
+              <div class="vp-body">CPF verificado, moderação de foto e confiança por níveis.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="section paraquem" id="paraquem">
+  <div class="section-inner">
+    <div class="chip r">Para quem</div>
+    <h2 class="stitle r d1">Quem o Vértice conecta</h2>
+    <div class="pq-grid">
+      <div class="pq-card tilt-card r d1"><span class="tilt-shine"></span>
+        <div class="pq-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B30CC"/><stop offset="55%" stop-color="#C83490"/><stop offset="100%" stop-color="#F05478"/></linearGradient></defs><path d="M8 3 H16 L21 9 L12 21 L3 9 Z" stroke="url(#gp1)" stroke-width="1.6" stroke-linejoin="round"/><line x1="3" y1="9" x2="21" y2="9" stroke="url(#gp1)" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="3" x2="12" y2="9" stroke="url(#gp1)" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="16" y1="3" x2="12" y2="9" stroke="url(#gp1)" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="3" y1="9" x2="12" y2="21" stroke="url(#gp1)" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/><line x1="21" y1="9" x2="12" y2="21" stroke="url(#gp1)" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/></svg></div>
+        <div class="pq-title">A empreendedora informal</div>
+        <p class="pq-body">Costureira, confeiteira, manicure ou cuidadora. Vende rápido, mas ainda não enxerga o lucro com clareza.</p>
+        <span class="pq-pill">Perfil primário</span>
+      </div>
+      <div class="pq-card tilt-card r d2"><span class="tilt-shine"></span>
+        <div class="pq-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp2" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#8B30CC"/><stop offset="100%" stop-color="#C83490"/></linearGradient></defs><path d="M9 17 C9 17 8 15 8 12 C8 9.24 9.8 7 12 7 C14.2 7 16 9.24 16 12 C16 15 15 17 15 17 Z" stroke="url(#gp2)" stroke-width="1.6" stroke-linejoin="round"/><line x1="9.5" y1="19" x2="14.5" y2="19" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/><line x1="10.5" y1="21" x2="13.5" y2="21" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/><path d="M12 3 L12 5.5" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/><path d="M4 12 L6.5 12" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/><path d="M17.5 12 L20 12" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/><path d="M5.8 5.8 L7.6 7.6" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/><path d="M18.2 5.8 L16.4 7.6" stroke="url(#gp2)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="pq-title">O parceiro estratégico</div>
+        <p class="pq-body">Estudante ou recém-formado que quer experiência real e troca justa por crescimento.</p>
+        <span class="pq-pill">Parceiro de conhecimento</span>
+      </div>
+      <div class="pq-card tilt-card r d3"><span class="tilt-shine"></span>
+        <div class="pq-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gp3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4A80E8"/><stop offset="100%" stop-color="#8B30CC"/></linearGradient></defs><line x1="1.5" y1="21" x2="22.5" y2="21" stroke="url(#gp3)" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="9" width="4.5" height="12" rx="1" stroke="url(#gp3)" stroke-width="1.5"/><rect x="9.75" y="5" width="4.5" height="16" rx="1" stroke="url(#gp3)" stroke-width="1.5"/><rect x="16.5" y="12" width="4.5" height="9" rx="1" stroke="url(#gp3)" stroke-width="1.5"/><path d="M5 4.5 L12 1.5 L19 4.5" stroke="url(#gp3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="pq-title">O cliente B2B</div>
+        <p class="pq-body">Bancos, fintechs e marcas que precisam alcançar o mercado subbancarizado com confiança.</p>
+        <span class="pq-pill">Motor de sustentabilidade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO -->
+<section class="section modelo" id="modelo">
+  <div class="section-inner">
+    <div class="chip r">Modelo de negócio</div>
+    <h2 class="stitle r d1">Sustentável por design</h2>
+    <div class="modelo-grid">
+      <div class="mbox tilt-card r d1"><span class="tilt-shine"></span>
+        <div class="mbox-title">Fontes de receita</div>
+        <div class="frow"><span class="frow-label">Escrow — custódia de pagamentos</span><span class="frow-tag">Por transação</span></div>
+        <div class="frow"><span class="frow-label">Acesso B2B corporativo</span><span class="frow-tag">Recorrente</span></div>
+        <div class="frow"><span class="frow-label">Cursos premium — Trilha de Blindagem</span><span class="frow-tag">Por venda</span></div>
+        <div class="frow"><span class="frow-label">Parcerias institucionais</span><span class="frow-tag">Projetos</span></div>
+        <div class="mbox-note">O topo sustenta a base. É subvenção cruzada aplicada ao produto.</div>
+      </div>
+      <div class="mbox tilt-card r d2"><span class="tilt-shine"></span>
+        <div class="mbox-title">Vértice vs. plataformas tradicionais</div>
+        <table class="dtable">
+          <thead><tr><th>Diferencial</th><th>Vértice</th><th>Mercado</th></tr></thead>
+          <tbody>
+            <tr><td>Linguagem</td><td class="yes">Acessível</td><td class="no">Corporativa</td></tr>
+            <tr><td>Capital oferecido</td><td class="yes">Humano + financeiro</td><td class="no">Só financeiro</td></tr>
+            <tr><td>Segurança feminina</td><td class="yes">Protocolo Violeta</td><td class="no">Inexistente</td></tr>
+            <tr><td>Educação integrada</td><td class="yes">Personalizada e planejada</td><td class="no">Genérica ou ausente</td></tr>
+            <tr><td>Score alternativo</td><td class="yes">Comportamento + aprendizado</td><td class="no">Histórico bancário</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section class="section impacto" id="impacto">
+  <div class="section-inner">
+    <div class="chip r">Impacto</div>
+    <h2 class="stitle r d1">Alinhado com os ODS da ONU</h2>
+    <div class="ods-row">
+      <div class="ods-c r d1">
+        <div class="ods-n">ODS 1</div>
+        <div class="ods-l">Erradicação da Pobreza</div>
+        <div class="ods-d">Aumento de renda de empreendedoras informais</div>
+      </div>
+      <div class="ods-c r d2">
+        <div class="ods-n">ODS 5</div>
+        <div class="ods-l">Igualdade de Gênero</div>
+        <div class="ods-d">Protocolo Violeta desbloqueando potencial econômico feminino</div>
+      </div>
+      <div class="ods-c r d3">
+        <div class="ods-n">ODS 8</div>
+        <div class="ods-l">Trabalho Decente e Crescimento</div>
+        <div class="ods-d">Formalização progressiva e geração de renda local</div>
+      </div>
+      <div class="ods-c r d4">
+        <div class="ods-n">ODS 10</div>
+        <div class="ods-l">Redução das Desigualdades</div>
+        <div class="ods-d">Democratização do acesso a conhecimento de gestão</div>
+      </div>
+      <div class="ods-c r d4">
+        <div class="ods-n">ODS 17</div>
+        <div class="ods-l">Parcerias para Implementação</div>
+        <div class="ods-d">Modelo B2B com Senac como âncora institucional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISÃO / CTA -->
+<section class="section visao" id="visao">
+  <div class="visao-glow"></div>
+  <h2 class="visao-title r">
+    Não é sobre salvar uma loja.
+    <em>É sobre um colchão de prosperidade.</em>
+  </h2>
+    <p class="visao-body r d1">
+    Quando uma empreendedora encontra o parceiro certo, aprende o básico de gestão e opera com segurança, ela cresce, contrata e fortalece a economia do bairro.
+  </p>
+  <div class="visao-actions r d2">
+    <a href="mailto:verticeportal@gmail.com?subject=Quero%20fazer%20parte%20do%20V%C3%A9rtice" class="btn-grad">Quero fazer parte</a>
+    <a href="#pilares" class="btn-ghost">Explorar os pilares</a>
+  </div>
+  <div class="r d3" style="margin-top:2.5rem;display:flex;gap:2rem;justify-content:center;align-items:center;flex-wrap:wrap">
+    <a href="https://instagram.com/verticeportal" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;color:var(--text-dim);text-decoration:none;letter-spacing:.06em;transition:color .2s"
+       onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      instagram.com/verticeportal
+    </a>
+    <span style="color:var(--line2);font-size:.8rem">·</span>
+    <a href="mailto:verticeportal@gmail.com" style="display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;color:var(--text-dim);text-decoration:none;letter-spacing:.06em;transition:color .2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      verticeportal@gmail.com
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <img src="Logo1.2-PNG.png" alt="Vértice" class="footer-logo-img"/>
+    <span class="footer-name">Vértice</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#objetivo">Objetivo</a></li>
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#violeta">Protocolo Violeta</a></li>
+  </ul>
+  <div class="footer-contact">
+    <div class="footer-contact-row">
+      <div class="footer-social">
+        <a href="https://instagram.com/verticeportal" target="_blank" rel="noopener" title="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="mailto:verticeportal@gmail.com" title="E-mail">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Empreenda Senac 2026 · 19ª Edição<br/>
+      Taboão da Serra — Brasil
+    </div>
+  </div>
+</footer>
+
+<!-- MAIN UPGRADE MODULE SCRIPT -->
+<script type="module">
+import Lenis from 'lenis';
+import * as THREE from 'three';
+
+// ── 0) SPRING PHYSICS HELPER ────────────────────────────────────
+class Spring {
+  constructor(tension = 170, friction = 26, initial = 0) {
+    this.tension = tension;
+    this.friction = friction;
+    this.value = initial;
+    this.target = initial;
+    this.velocity = 0;
+  }
+  set(target) { this.target = target; }
+  update(dt = 0.016) {
+    const force = -this.tension * (this.value - this.target);
+    const damping = -this.friction * this.velocity;
+    const accel = force + damping;
+    this.velocity += accel * dt;
+    this.value += this.velocity * dt;
+    return this.value;
+  }
+}
+
+class Spring2D {
+  constructor(tension = 170, friction = 26, initialX = 0, initialY = 0) {
+    this.x = new Spring(tension, friction, initialX);
+    this.y = new Spring(tension, friction, initialY);
+  }
+  set(targetX, targetY) {
+    this.x.set(targetX);
+    this.y.set(targetY);
+  }
+  update(dt = 0.016) {
+    return {
+      x: this.x.update(dt),
+      y: this.y.update(dt)
+    };
+  }
+}
+
+// ── 1) LENIS SMOOTH SCROLL ──────────────────────────────────────
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+});
+
+function lenisRaf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(lenisRaf);
+}
+requestAnimationFrame(lenisRaf);
+
+// Anchor click Curtain + Lenis smooth scroll
+const curtain = document.getElementById('anchor-curtain');
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    const targetId = anchor.getAttribute('href');
+    if (!targetId || targetId === '#') {
+      e.preventDefault();
+      lenis.scrollTo(0);
+      return;
+    }
+    const targetEl = document.querySelector(targetId);
+    if (targetEl) {
+      e.preventDefault();
+      if (curtain) {
+        curtain.style.transition = 'none';
+        curtain.style.width = '0%';
+        requestAnimationFrame(() => {
+          curtain.style.transition = 'width .4s var(--ease-standard)';
+          curtain.style.width = '100%';
+          setTimeout(() => {
+            curtain.style.width = '0%';
+          }, 420);
+        });
+      }
+      lenis.scrollTo(targetEl, { offset: -60 });
+    }
+  });
+});
+
+// ── 2) CENTRALIZED MOUSE STATE ──────────────────────────────────
+const mouseState = {
+  x: 0, y: 0,
+  nx: 0, ny: 0,
+  active: false
+};
+
+const cursorDot = document.getElementById('cursor-dot');
+const cursorRing = document.getElementById('cursor-ring');
+const dotSpring = new Spring2D(300, 26, window.innerWidth / 2, window.innerHeight / 2);
+const ringSpring = new Spring2D(120, 20, window.innerWidth / 2, window.innerHeight / 2);
+
+document.addEventListener('mousemove', (e) => {
+  mouseState.x = e.clientX;
+  mouseState.y = e.clientY;
+  mouseState.nx = (e.clientX / window.innerWidth - 0.5) * 2;
+  mouseState.ny = (e.clientY / window.innerHeight - 0.5) * 2;
+  mouseState.active = true;
+
+  dotSpring.set(e.clientX, e.clientY);
+  ringSpring.set(e.clientX, e.clientY);
+
+  // Check hover over clickable elements for dual-ring cursor mode
+  const target = e.target;
+  const isClickable = target && target.closest('a, button, .btn-grad, .btn-ghost, .nav-cta, .pilar, .pq-card, .mbox, .step');
+  if (isClickable) {
+    document.body.classList.add('cursor-hover');
+  } else {
+    document.body.classList.remove('cursor-hover');
+  }
+}, { passive: true });
+
+document.addEventListener('mouseleave', () => {
+  mouseState.active = false;
+  document.body.classList.remove('cursor-hover');
+});
+
+// ── 3) THREE.JS 3D HERO MESH SCENE ──────────────────────────────
+(function initThreeHero() {
+  const canvas = document.getElementById('hero-canvas');
+  const heroSection = document.getElementById('hero');
+  if (!canvas || !heroSection || typeof THREE === 'undefined') return;
+
+  const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth <= 768;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = false;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.z = 12;
+
+  function resizeRenderer() {
+    const w = heroSection.clientWidth;
+    const h = heroSection.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resizeRenderer();
+  window.addEventListener('resize', resizeRenderer, { passive: true });
+
+  // Mesh data & nodes
+  const totalNodes = 75;
+  const nodes = [];
+  const nodeOrigins = [];
+  const seeds = [];
+  const nodeGroup = new THREE.Group();
+  scene.add(nodeGroup);
+
+  const brandColors = ['#8B30CC', '#C83490', '#F05478'];
+  const vertexIndices = [5, 18, 34, 52]; // 4 main larger vertex nodes
+
+  for (let i = 0; i < totalNodes; i++) {
+    const isVertex = vertexIndices.includes(i);
+    const radius = isVertex ? 0.09 : (0.02 + Math.random() * 0.02);
+    const colorHex = isVertex ? brandColors[i % brandColors.length] : '#A270DF';
+
+    const geo = new THREE.SphereGeometry(radius, 12, 12);
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(colorHex),
+      transparent: true,
+      opacity: isVertex ? 0.95 : 0.65
+    });
+
+    const mesh = new THREE.Mesh(geo, mat);
+    const x = (Math.random() - 0.5) * 14;
+    const y = (Math.random() - 0.5) * 8;
+    const z = (Math.random() - 0.5) * 6;
+
+    mesh.position.set(x, y, z);
+    nodeGroup.add(mesh);
+
+    nodes.push(mesh);
+    nodeOrigins.push({ x, y, z });
+    seeds.push(Math.random() * 100);
+  }
+
+  // Edge lines between nearest neighbors (2-4 connections each)
+  const edgePairs = [];
+  const linePositions = [];
+
+  for (let i = 0; i < totalNodes; i++) {
+    const neighbors = [];
+    for (let j = 0; j < totalNodes; j++) {
+      if (i === j) continue;
+      const dx = nodeOrigins[i].x - nodeOrigins[j].x;
+      const dy = nodeOrigins[i].y - nodeOrigins[j].y;
+      const dz = nodeOrigins[i].z - nodeOrigins[j].z;
+      const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      neighbors.push({ j, dist });
+    }
+    neighbors.sort((a, b) => a.dist - b.dist);
+    const count = 2 + Math.floor(Math.random() * 3); // 2 to 4 connections
+    for (let k = 0; k < count; k++) {
+      const targetJ = neighbors[k].j;
+      if (!edgePairs.some(p => (p.a === i && p.b === targetJ) || (p.a === targetJ && p.b === i))) {
+        edgePairs.push({ a: i, b: targetJ });
+      }
+    }
+  }
+
+  const edgeGeo = new THREE.BufferGeometry();
+  const linePosArr = new Float32Array(edgePairs.length * 6);
+  edgeGeo.setAttribute('position', new THREE.BufferAttribute(linePosArr, 3));
+  const edgeMat = new THREE.LineBasicMaterial({
+    color: new THREE.Color('#F05478'),
+    transparent: true,
+    opacity: 0.18
+  });
+  const edgeLines = new THREE.LineSegments(edgeGeo, edgeMat);
+  scene.add(edgeLines);
+
+  // Connection Pulse Sphere
+  const pulseGeo = new THREE.SphereGeometry(0.06, 12, 12);
+  const pulseMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff'), transparent: true, opacity: 0 });
+  const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
+  scene.add(pulseMesh);
+
+  let activePulse = null;
+  function triggerPulse() {
+    if (edgePairs.length === 0) return;
+    const pair = edgePairs[Math.floor(Math.random() * edgePairs.length)];
+    activePulse = {
+      pair,
+      startTime: performance.now(),
+      duration: 900
+    };
+  }
+
+  setInterval(triggerPulse, 5000);
+
+  // Spring physics for mouse rotation
+  const rotSpring = new Spring2D(40, 14, 0, 0);
+
+  // Render Loop & IntersectionObserver
+  let animationFrameId = null;
+  let isHeroVisible = true;
+
+  function renderFrame(time) {
+    const dt = 0.016;
+
+    // Ambient floating motion
+    const t = time * 0.001;
+    for (let i = 0; i < totalNodes; i++) {
+      const orig = nodeOrigins[i];
+      const seed = seeds[i];
+      nodes[i].position.y = orig.y + Math.sin(t * 0.4 + seed) * 0.15;
+      nodes[i].position.x = orig.x + Math.cos(t * 0.3 + seed) * 0.1;
+    }
+
+    // Update edge line endpoints
+    const posAttr = edgeLines.geometry.attributes.position;
+    for (let i = 0; i < edgePairs.length; i++) {
+      const pair = edgePairs[i];
+      const posA = nodes[pair.a].position;
+      const posB = nodes[pair.b].position;
+      posAttr.setXYZ(i * 2, posA.x, posA.y, posA.z);
+      posAttr.setXYZ(i * 2 + 1, posB.x, posB.y, posB.z);
+    }
+    posAttr.needsUpdate = true;
+
+    // Connection pulse animation
+    if (activePulse) {
+      const elapsed = time - activePulse.startTime;
+      const prog = Math.min(elapsed / activePulse.duration, 1);
+      // easeInOutCubic
+      const ease = prog < 0.5 ? 4 * prog * prog * prog : 1 - Math.pow(-2 * prog + 2, 3) / 2;
+      const posA = nodes[activePulse.pair.a].position;
+      const posB = nodes[activePulse.pair.b].position;
+
+      pulseMesh.position.lerpVectors(posA, posB, ease);
+      pulseMat.opacity = Math.sin(prog * Math.PI) * 0.95;
+
+      if (prog >= 1) activePulse = null;
+    }
+
+    // Mouse spring rotation
+    if (!isMobile && !isReduced && mouseState.active) {
+      rotSpring.set(-mouseState.ny * 0.12, mouseState.nx * 0.12);
+    } else {
+      rotSpring.set(0, 0);
+    }
+    const curRot = rotSpring.update(dt);
+    scene.rotation.x = curRot.x;
+    scene.rotation.y = curRot.y;
+
+    // Scroll reaction: Camera advances z: 12 -> 9 and rotates Z up to ~8deg
+    const heroHeight = heroSection.clientHeight || 800;
+    const scrollY = window.scrollY;
+    const scrollProg = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+
+    camera.position.z = 12 - scrollProg * 3;
+    scene.rotation.z = scrollProg * (8 * Math.PI / 180);
+
+    renderer.render(scene, camera);
+
+    if (isHeroVisible && !isReduced && !isMobile) {
+      animationFrameId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  // Render single static frame for reduced motion or mobile
+  if (isReduced || isMobile) {
+    renderer.render(scene, camera);
+    return;
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    isHeroVisible = entry.isIntersecting;
+    if (isHeroVisible) {
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(renderFrame);
+      }
+    } else if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+  }, { threshold: 0 });
+
+  observer.observe(heroSection);
+})();
+
+// ── 4) MAGNETIC BUTTONS & CARD 3D TILTS ─────────────────────────
+const magneticSprings = new Map();
+const magneticBtns = document.querySelectorAll('.btn-grad, .btn-ghost, .nav-cta, .step-dot, .pq-ico, .pilar-ico');
+
+magneticBtns.forEach(btn => {
+  magneticSprings.set(btn, new Spring2D(250, 18, 0, 0));
+});
+
+const tiltCards = document.querySelectorAll('.pilar, .pq-card, .mbox, .barrier, .obj-pill, .violeta-card');
+const tiltSprings = new Map();
+
+tiltCards.forEach(card => {
+  tiltSprings.set(card, new Spring2D(280, 22, 0, 0));
+});
+
+function updateInteractionsLoop() {
+  const dt = 0.016;
+  const isMobile = window.innerWidth <= 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Custom Cursor Update
+  if (!isMobile) {
+    const dotPos = dotSpring.update(dt);
+    const ringPos = ringSpring.update(dt);
+    if (cursorDot) {
+      cursorDot.style.left = `${dotPos.x}px`;
+      cursorDot.style.top = `${dotPos.y}px`;
+    }
+    if (cursorRing) {
+      cursorRing.style.left = `${ringPos.x}px`;
+      cursorRing.style.top = `${ringPos.y}px`;
+    }
+  }
+
+  // Magnetic Buttons
+  if (!isMobile) {
+    magneticBtns.forEach(btn => {
+      const rect = btn.getBoundingClientRect();
+      const bx = rect.left + rect.width / 2;
+      const by = rect.top + rect.height / 2;
+      const dx = mouseState.x - bx;
+      const dy = mouseState.y - by;
+      const dist = Math.hypot(dx, dy);
+      const radius = Math.max(rect.width, rect.height) * 1.5;
+      const spring = magneticSprings.get(btn);
+
+      if (mouseState.active && dist < radius) {
+        const pull = (1 - dist / radius) * 0.35 * 16; // max 0.35rem (~5.6px)
+        const targetX = (dx / dist) * pull;
+        const targetY = (dy / dist) * pull;
+        spring.set(targetX, targetY);
+      } else {
+        spring.set(0, 0);
+      }
+
+      const cur = spring.update(dt);
+      if (Math.abs(cur.x) > 0.01 || Math.abs(cur.y) > 0.01) {
+        btn.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
+      } else {
+        btn.style.transform = '';
+      }
+    });
+  }
+
+  // 3D Card Tilts
+  if (!isMobile) {
+    tiltCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const spring = tiltSprings.get(card);
+      const shine = card.querySelector('.tilt-shine');
+
+      if (mouseState.active &&
+          mouseState.x >= rect.left && mouseState.x <= rect.right &&
+          mouseState.y >= rect.top && mouseState.y <= rect.bottom) {
+        const relX = (mouseState.x - rect.left) / rect.width;
+        const relY = (mouseState.y - rect.top) / rect.height;
+        const rotX = -(relY - 0.5) * 12; // max ±6deg
+        const rotY = (relX - 0.5) * 12;  // max ±6deg
+
+        spring.set(rotX, rotY);
+
+        if (shine) {
+          shine.style.background = `radial-gradient(circle at ${relX * 100}% ${relY * 100}%, rgba(255,255,255,0.08), transparent 60%)`;
+          shine.style.opacity = '1';
+        }
+      } else {
+        spring.set(0, 0);
+        if (shine) shine.style.opacity = '0';
+      }
+
+      const cur = spring.update(dt);
+      if (Math.abs(cur.x) > 0.01 || Math.abs(cur.y) > 0.01) {
+        card.style.transform = `perspective(1000px) rotateX(${cur.x}deg) rotateY(${cur.y}deg) translateZ(20px) scale(1.01)`;
+      } else {
+        card.style.transform = '';
+      }
+    });
+  }
+
+  requestAnimationFrame(updateInteractionsLoop);
+}
+requestAnimationFrame(updateInteractionsLoop);
+
+// ── 5) SCROLL REVEAL & STATS COUNTERS ───────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
+
+document.querySelectorAll('.r').forEach(el => revealObserver.observe(el));
+
+// Animated Stat Counters
+(function initCounters() {
+  const stats = [
+    { el: document.querySelectorAll('.hstat-num')[0], target: 72, suffix: '%', prefix: '' },
+    { el: document.querySelectorAll('.hstat-num')[1], target: 56, suffix: '%', prefix: '' },
+    { el: document.querySelectorAll('.hstat-num')[2], target: 80, suffix: '%', prefix: '−' },
+  ];
+
+  function animateCount(el, target, suffix, prefix, duration = 1400) {
+    let start = null;
+    const easeOutExpo = t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    function step(ts) {
+      if (!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const val = Math.round(easeOutExpo(progress) * target);
+      el.textContent = prefix + val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const statsBlock = document.querySelector('.hero-stats');
+  if (!statsBlock) return;
+
+  let counted = false;
+  const obs = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !counted) {
+      counted = true;
+      stats.forEach(({ el, target, suffix, prefix }) => {
+        if (el) animateCount(el, target, suffix, prefix);
+      });
+    }
+  }, { threshold: 0.3 });
+  obs.observe(statsBlock);
+})();
+
+// ── 6) MULTI-PLANE PARALLAX & DEPTH-OF-FIELD ON SCROLL ──────────
+const navbar = document.getElementById('navbar');
+const progressBar = document.getElementById('scroll-progress');
+const scrollHint = document.getElementById('scroll-hint');
+const probQuote = document.querySelector('.prob-quote');
+const heroLogoWrap = document.querySelector('.hero-logo-wrap');
+let hintHidden = false;
+
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+
+  // Navbar scrolled class
+  if (navbar) navbar.classList.toggle('scrolled', sy > 60);
+
+  // Scroll progress bar
+  if (progressBar) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (docHeight > 0 ? (sy / docHeight) * 100 : 0) + '%';
+  }
+
+  // Scroll hint hide
+  if (scrollHint && !hintHidden && sy > 80) {
+    scrollHint.classList.add('hidden');
+    hintHidden = true;
+  }
+
+  // Hero Logo Parallax
+  if (heroLogoWrap) {
+    heroLogoWrap.style.transform = `translate3d(0, ${sy * 0.15}px, 0)`;
+  }
+
+  // Multi-plane Parallax
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const layers = [
+      { el: document.querySelector('.violeta-orb1'), speed: 0.04 },
+      { el: document.querySelector('.violeta-orb2'), speed: -0.03 },
+      { el: document.querySelector('.visao-glow'), speed: 0.05 },
+      { el: document.querySelector('.obj-bg'), speed: 0.025 }
+    ];
+    layers.forEach(({ el, speed }) => {
+      if (el) el.style.transform = `translate3d(0, ${sy * speed}px, 0)`;
+    });
+  }
+
+  // Depth-of-Field Blur on Ghost Quote (Confiança / Problema)
+  if (probQuote) {
+    const rect = probQuote.getBoundingClientRect();
+    const viewportCenter = window.innerHeight / 2;
+    const elementCenter = rect.top + rect.height / 2;
+    const distFromCenter = Math.abs(viewportCenter - elementCenter);
+
+    if (distFromCenter < window.innerHeight * 0.35) {
+      probQuote.classList.remove('dof-blur');
+      probQuote.classList.add('dof-focus');
+    } else {
+      probQuote.classList.remove('dof-focus');
+      probQuote.classList.add('dof-blur');
+    }
+  }
+}, { passive: true });
+
+// ── 7) SPOTLIGHT VOLUMÉTRICO ────────────────────────────────────
+(function initSpotlight() {
+  const spot = document.getElementById('cursor-spotlight');
+  if (!spot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth <= 1024) { spot.style.display = 'none'; return; }
+
+  const spotSpring = new Spring2D(120, 24, 0, 0);
+  let visible = false;
+
+  document.addEventListener('mousemove', (e) => {
+    spotSpring.set(e.clientX, e.clientY);
+    if (!visible) { spot.style.opacity = '1'; visible = true; }
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    spot.style.opacity = '0'; visible = false;
+  }, { passive: true });
+
+  function spotlightLoop() {
+    const pos = spotSpring.update(0.016);
+    spot.style.left = `${pos.x}px`;
+    spot.style.top = `${pos.y}px`;
+    requestAnimationFrame(spotlightLoop);
+  }
+  requestAnimationFrame(spotlightLoop);
+})();
+
+// ── 8) MOBILE HAMBURGER & ACTIVE NAV LINKS ──────────────────────
+(function initMobileNav() {
+  const btn = document.getElementById('nav-hamburger');
+  const links = document.getElementById('nav-links');
+  if (!btn || !links) return;
+
+  function toggleMenu(open) {
+    btn.classList.toggle('open', open);
+    links.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  btn.addEventListener('click', () => toggleMenu(!links.classList.contains('open')));
+
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => toggleMenu(false));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('open')) toggleMenu(false);
+  });
+})();
+
+// Active Nav Link Observer
+(function initActiveNav() {
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+  if (!navLinks.length || !sections.length) return;
+
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '-64px 0px -35% 0px' });
+
+  sections.forEach(s => navObs.observe(s));
+})();
+</script>
+</body>
+</html>
