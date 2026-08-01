@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
-import { motion, useInView } from "framer-motion"
+import { motion } from "framer-motion"
 import { Magnetic } from "./magnetic"
 
 const HeroScene = dynamic(() => import("./hero-scene").then((m) => m.HeroScene), {
@@ -34,11 +34,9 @@ function AnimatedStat({
   label: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-40px" })
   const [display, setDisplay] = useState(0)
 
   useEffect(() => {
-    if (!inView) return
     let raf = 0
     let start: number | null = null
     const duration = 1400
@@ -49,9 +47,10 @@ function AnimatedStat({
       setDisplay(Math.round(easeOutExpo(progress) * value))
       if (progress < 1) raf = requestAnimationFrame(step)
     }
+    // Animate immediately on mount (hero is above the fold)
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [inView, value])
+  }, [value])
 
   return (
     <div ref={ref} className="hstat">
