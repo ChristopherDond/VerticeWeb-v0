@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Magnetic } from "./magnetic"
+import { scrollToSection } from "@/lib/lenis"
 
 const HeroScene = dynamic(() => import("./hero-scene").then((m) => m.HeroScene), {
   ssr: false,
@@ -15,11 +16,7 @@ const EASE = [0.16, 1, 0.3, 1] as const
 
 function scrollToId(e: MouseEvent<HTMLAnchorElement>, targetId: string) {
   e.preventDefault()
-  const element = document.getElementById(targetId)
-  if (element) {
-    const offsetPosition = element.getBoundingClientRect().top + window.scrollY - 72
-    window.scrollTo({ top: offsetPosition, behavior: "smooth" })
-  }
+  scrollToSection(targetId)
 }
 
 function AnimatedStat({

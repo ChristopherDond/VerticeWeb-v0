@@ -9,17 +9,25 @@ const KEYWORDS = [
   "Match Inteligente",
 ]
 
+function MarqueeGroup() {
+  return (
+    <div className="marquee-group">
+      {KEYWORDS.map((item, i) => (
+        <span className="marquee-item" key={i}>
+          <span>{item}</span>
+          <span className="marquee-dot">◆</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 export function Marquee() {
-  const items = [...KEYWORDS, ...KEYWORDS]
   return (
     <div className="marquee-strip" aria-hidden="true">
       <div className="marquee-track">
-        {items.map((item, i) => (
-          <span key={i} style={{ display: "contents" }}>
-            <span>{item}</span>
-            <span className="marquee-dot">◆</span>
-          </span>
-        ))}
+        <MarqueeGroup />
+        <MarqueeGroup />
       </div>
     </div>
   )

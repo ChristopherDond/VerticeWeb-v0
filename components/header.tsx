@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 import Image from "next/image"
 import { Magnetic } from "./magnetic"
+import { scrollToSection, scrollToTop } from "@/lib/lenis"
 
 const NAV_LINKS = [
   { label: "Problema", target: "problema" },
@@ -49,18 +50,13 @@ export function Header() {
   const handleAnchor = (e: MouseEvent<HTMLAnchorElement>, target: string) => {
     e.preventDefault()
     setIsOpen(false)
-    const el = document.getElementById(target)
-    if (el) {
-      const headerOffset = 72
-      const y = el.getBoundingClientRect().top + window.scrollY - headerOffset
-      window.scrollTo({ top: y, behavior: "smooth" })
-    }
+    scrollToSection(target)
   }
 
   const scrollTop = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     setIsOpen(false)
-    window.scrollTo({ top: 0, behavior: "smooth" })
+    scrollToTop()
   }
 
   return (
