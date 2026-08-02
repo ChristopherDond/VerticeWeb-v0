@@ -1,3 +1,5 @@
+[Read in English](README-english.md)
+
 # VerticeWeb-v0
 
 > ⚠️ **AVISO IMPORTANTE — PROJETO DE TESTE**
